@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=NextPlay Recorder
+Comment=Gravador de tela leve e moderno para Linux
+Exec=nextplay-recorder
+Icon=com.nextplaystudios.NextPlayRecorder
+Terminal=false
+Type=Application
+Categories=AudioVideo;Recorder;
+Keywords=screen;recorder;gravador;tela;video;
+StartupNotify=true

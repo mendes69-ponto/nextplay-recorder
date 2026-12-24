@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>com.nextplaystudios.NextPlayRecorder</id>
+  <name>NextPlay Recorder</name>
+  <summary>Gravador de tela leve e moderno para Linux</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <developer id="com.nextplaystudios">
+    <name>Fernando Mendes (NextPlay Studios)</name>
+  </developer>
+  <description>
+    <p>
+      O NextPlay Recorder é um gravador de tela leve, direto e com visual escuro moderno,
+      projetado para rodar bem mesmo em computadores modestos com Linux.
+    </p>
+    <ul>
+      <li>Modos de captura: Tela inteira, Janela e Região</li>
+      <li>Barra flutuante opcional com cronômetro</li>
+      <li>Captura de áudio do sistema e microfone com volumes independentes</li>
+      <li>Exportação rápida em MP4 (faststart)</li>
+    </ul>
+  </description>
+  <launchable type="desktop-id">com.nextplaystudios.NextPlayRecorder.desktop</launchable>
+  <url type="homepage">https://github.com/mendes69-ponto/nextplay-recorder</url>
+  <releases>
+    <release version="0.7.1" date="2026-12-24">
+      <description>
+        <p>Primeira release pública com modo Região, configurações persistentes e novo visual escuro.</p>
+      </description>
+    </release>
+  </releases>
+  <content_rating type="oars-1.1" />
+</component>
