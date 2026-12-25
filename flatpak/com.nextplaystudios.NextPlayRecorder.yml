@@ -17,6 +17,7 @@ modules:
     build-commands:
       - install -Dm755 main.py /app/share/nextplay-recorder/main.py
       - cp -r scripts assets /app/share/nextplay-recorder/
+      - mkdir -p /app/bin
       - printf '#!/bin/sh\ncd /app/share/nextplay-recorder && exec python3 main.py "$@"\n' > /app/bin/nextplay-recorder
       - chmod 755 /app/bin/nextplay-recorder
       - install -Dm644 assets/icons/recorder.svg /app/share/icons/hicolor/scalable/apps/com.nextplaystudios.NextPlayRecorder.svg
