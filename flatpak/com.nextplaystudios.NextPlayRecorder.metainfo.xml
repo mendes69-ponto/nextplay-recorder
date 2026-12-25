@@ -22,10 +22,17 @@
   </description>
   <launchable type="desktop-id">com.nextplaystudios.NextPlayRecorder.desktop</launchable>
   <url type="homepage">https://github.com/mendes69-ponto/nextplay-recorder</url>
+  <url type="bugtracker">https://github.com/mendes69-ponto/nextplay-recorder/issues</url>
+  <screenshots>
+    <screenshot type="default">
+      <caption>Janela principal do NextPlay Recorder</caption>
+      <image>https://raw.githubusercontent.com/mendes69-ponto/nextplay-recorder/main/assets/screenshots/main.png</image>
+    </screenshot>
+  </screenshots>
   <releases>
     <release version="0.7.1" date="2026-12-24">
       <description>
-        <p>Primeira release pública com modo Região, configurações persistentes e novo visual escuro.</p>
+        <p>Primeira release pública com modo Região, suporte completo a Flatpak (Gdk e libX11) e novo visual escuro.</p>
       </description>
     </release>
   </releases>
