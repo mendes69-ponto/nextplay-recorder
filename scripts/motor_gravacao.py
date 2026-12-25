@@ -1,3 +1,21 @@
+import re
+
+def _escolher_encoder_h264():
+    import subprocess
+    try:
+        out = subprocess.check_output(
+            ["ffmpeg", "-hide_banner", "-encoders"],
+            stderr=subprocess.DEVNULL,
+            text=True,
+        )
+        if "libx264" in out:
+            return "libx264"
+        if "libopenh264" in out:
+            return "libopenh264"
+    except Exception:
+        pass
+    return "libx264"
+
 from scripts.captura_janelas import CapturaJanelas
 # NextPlay Studios
 # Motor de gravacao de tela - Versao 0.6.0 (Pro & Leve)
@@ -29,25 +47,32 @@ class MotorGravacao:
         )
 
     def detectar_tela(self):
-        resultado = subprocess.check_output(
-            ["xdpyinfo"],
-            text=True,
-            timeout=5
-        )
+        try:
+            resultado = subprocess.check_output(
+                ["xdpyinfo"],
+                stderr=subprocess.DEVNULL,
+                text=True
+            )
+            match = re.search(r"dimensions:\s+(\d+x\d+)", resultado)
+            if match:
+                return match.group(1)
+        except Exception:
+            pass
 
-        for linha in resultado.splitlines():
-            if "dimensions:" in linha:
-                dim = linha.split()[1]
-                w_str, h_str = dim.split("x")
-                w = int(w_str)
-                h = int(h_str)
-                w -= w % 2
-                h -= h % 2
-                return f"{w}x{h}"
+        try:
+            import gi
+            gi.require_version("Gdk", "3.0")
+            from gi.repository import Gdk
+            display = Gdk.Display.get_default()
+            if display:
+                monitor = display.get_primary_monitor() or display.get_monitor(0)
+                if monitor:
+                    geo = monitor.get_geometry()
+                    return f"{int(geo.width)}x{int(geo.height)}"
+        except Exception:
+            pass
 
-        raise RuntimeError(
-            "Não foi possível detectar a resolução da tela."
-        )
+        return "1280x720"
 
     def vaapi_disponivel(self, dispositivo="/dev/dri/renderD128"):
         if not Path(dispositivo).exists():
@@ -244,13 +269,23 @@ class MotorGravacao:
                 "-fps_mode", "vfr"
             ])
         else:
+            encoder = _escolher_encoder_h264()
             comando.extend([
                 "-map", "0:v:0",
                 "-vf", vf_base,
-                "-c:v", "libx264",
-                "-preset", "ultrafast",
-                "-tune", "zerolatency",
-                "-crf", "25",
+                "-c:v", encoder,
+            ])
+            if encoder == "libx264":
+                comando.extend([
+                    "-preset", "ultrafast",
+                    "-tune", "zerolatency",
+                    "-crf", "25",
+                ])
+            else:
+                comando.extend([
+                    "-b:v", "2500k",
+                ])
+            comando.extend([
                 "-threads", "2",
                 "-pix_fmt", "yuv420p",
                 "-fps_mode", "vfr"
